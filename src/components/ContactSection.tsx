@@ -9,15 +9,37 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    // Add form submission logic here
-    setSubmitted(true)
+    const formData = new FormData(e.currentTarget)
+    
+    try {
+      const response = await fetch('https://formspree.io/f/xnnzozod', {
+        method: 'POST',
+        body: formData,
+      })
+
+      if (response.ok) {
+        setSubmitted(true)
+        e.currentTarget.reset()
+      }
+    } catch (error) {
+      console.error('Form submission error:', error)
+    }
   }
 
   const handleNewsletterSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    // Add newsletter subscription logic here
-    setEmail('')
-    // Show success message or handle accordingly
+    const formData = new FormData(e.currentTarget)
+    
+    try {
+      fetch('https://formspree.io/f/xnnzozod', {
+        method: 'POST',
+        body: formData,
+      })
+      setEmail('')
+      // Show success message or handle accordingly
+    } catch (error) {
+      console.error('Newsletter submission error:', error)
+    }
   }
 
   return (
@@ -34,7 +56,7 @@ export default function ContactSection() {
                   <p className="text-gray-600">We'll get back to you soon.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form action="https://formspree.io/f/xnnzozod" method="POST" onSubmit={handleSubmit} className="space-y-6">
                   <div>
                     <label htmlFor="name" className="block text-gray-700 mb-2">Name</label>
                     <input
@@ -100,9 +122,10 @@ export default function ContactSection() {
                 <p className="text-gray-600 mb-6">
                   The BEST Real Estate Market Updates and Tips RIGHT IN YOUR INBOX
                 </p>
-                <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
+                <form action="https://formspree.io/f/xnnzozod" method="POST" onSubmit={handleNewsletterSubmit} className="flex gap-2">
                   <input
                     type="email"
+                    name="email"
                     placeholder="Enter your email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}

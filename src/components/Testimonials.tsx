@@ -34,20 +34,23 @@ const DragShuffleHero = () => {
             we're here to guide you every step of the way.
           </p>
           <form
-            onSubmit={(e: React.FormEvent) => e.preventDefault()}
+            action="https://formspree.io/f/xnnzozod"
+            method="POST"
             className="flex flex-col sm:flex-row items-center gap-4"
           >
             <input
               type="email"
+              name="email"
               placeholder="Enter your email"
               className="w-full rounded border-transparent bg-gray-800 px-4 py-3 text-white transition-colors focus:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              required
             />
-            <Link 
-              href="/contact"
+            <button 
+              type="submit"
               className="w-full sm:w-auto whitespace-nowrap rounded bg-blue-600 px-6 py-3 font-semibold text-white transition-transform hover:scale-[1.02] active:scale-[0.98]"
             >
               Get Started
-            </Link>
+            </button>
           </form>
         </div>
         <div className="relative h-[450px] w-[350px] mx-auto">

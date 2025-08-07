@@ -7,60 +7,15 @@ import { FiMenu, FiX } from 'react-icons/fi'
 import { motion } from 'framer-motion'
 import DotExpandButton from './DotExpandButton'
 
-const navVariants = {
-  open: {
-    x: '0%',
-    borderTopLeftRadius: '0vw',
-    borderBottomLeftRadius: '0vw',
-    opacity: 1,
-  },
-  closed: {
-    x: '100%',
-    borderTopLeftRadius: '50vw',
-    borderBottomLeftRadius: '50vw',
-    opacity: 0,
-  },
-}
-
-const linkWrapperVariants = {
-  open: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-  closed: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const navLinkVariants = {
-  open: { x: 0 },
-  closed: { x: 25 },
-}
-
 const NavLink = ({ text, href, onClick }: { text: string; href: string; onClick?: () => void }) => {
   return (
-    <motion.div
-      variants={navLinkVariants}
-      transition={{
-        type: 'spring',
-        damping: 3,
-      }}
-      whileHover={{
-        y: -5,
-        rotate: '-3deg',
-      }}
+    <Link 
+      href={href}
+      className="text-gray-900 font-bold text-2xl md:text-3xl hover:text-blue-600 transition-colors"
+      onClick={onClick}
     >
-      <Link 
-        href={href}
-        className="inline-block z-10 text-slate-800 w-fit font-bold text-4xl md:text-5xl hover:text-blue-600 transition-colors"
-        onClick={onClick}
-      >
-        {text}
-      </Link>
-    </motion.div>
+      {text}
+    </Link>
   )
 }
 
@@ -81,7 +36,7 @@ export default function Navbar() {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white shadow-lg' : 'bg-black/20 backdrop-blur-sm'
+      isScrolled ? 'bg-white shadow-lg' : 'bg-gray-900/90 backdrop-blur-sm'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
@@ -132,32 +87,33 @@ export default function Navbar() {
           </motion.button>
 
           {/* Mobile Navigation */}
-          <motion.nav
-            className="fixed top-0 bottom-0 right-0 w-full md:w-[400px] bg-white"
-            animate={isOpen ? 'open' : 'closed'}
-            variants={navVariants}
-            initial="closed"
-          >
-            <motion.button
-              className="text-2xl text-gray-900 hover:text-blue-600 p-4 absolute top-6 right-6"
-              whileHover={{ rotate: '180deg' }}
-              onClick={closeNav}
-              whileTap={{ scale: 0.9 }}
-            >
-              <FiX />
-            </motion.button>
+          {isOpen && (
+            <>
+              {/* Overlay */}
+              <div 
+                className="fixed inset-0 bg-black/50 z-40 md:hidden"
+                onClick={closeNav}
+              />
+              
+              {/* Mobile Menu */}
+              <div className="fixed top-0 bottom-0 right-0 w-full md:w-[400px] bg-white z-50 md:hidden">
+                <button
+                  className="text-2xl text-gray-900 hover:text-blue-600 p-4 absolute top-6 right-6"
+                  onClick={closeNav}
+                >
+                  <FiX />
+                </button>
 
-            <motion.div
-              variants={linkWrapperVariants}
-              className="flex flex-col gap-8 absolute top-1/2 -translate-y-1/2 left-8"
-            >
-              <NavLink text="Home" href="/" onClick={closeNav} />
-              <NavLink text="About" href="/about" onClick={closeNav} />
-              <NavLink text="Buying" href="/buying" onClick={closeNav} />
-              <NavLink text="Selling" href="/selling" onClick={closeNav} />
-              <NavLink text="Contact" href="/contact" onClick={closeNav} />
-            </motion.div>
-          </motion.nav>
+                <div className="flex flex-col gap-8 absolute top-1/2 -translate-y-1/2 left-8">
+                  <NavLink text="Home" href="/" onClick={closeNav} />
+                  <NavLink text="About" href="/about" onClick={closeNav} />
+                  <NavLink text="Buying" href="/buying" onClick={closeNav} />
+                  <NavLink text="Selling" href="/selling" onClick={closeNav} />
+                  <NavLink text="Contact" href="/contact" onClick={closeNav} />
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </nav>

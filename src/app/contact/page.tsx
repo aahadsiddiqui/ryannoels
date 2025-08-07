@@ -39,7 +39,7 @@ export default function ContactPage() {
                     </svg>
                     <div>
                       <h3 className="font-semibold">Phone</h3>
-                      <p className="text-gray-600">(123) 456-7890</p>
+                      <p className="text-gray-600">(647)-989-7926</p>
                     </div>
                   </div>
 
@@ -108,11 +108,7 @@ export default function ContactPage() {
                     <div>
                       <h3 className="font-semibold">Business Hours</h3>
                       <p className="text-gray-600">
-                        Monday - Friday: 9:00 AM - 6:00 PM
-                        <br />
-                        Saturday: 10:00 AM - 4:00 PM
-                        <br />
-                        Sunday: Closed
+                        Everyday: 9:00 AM - 7:00 PM
                       </p>
                     </div>
                   </div>

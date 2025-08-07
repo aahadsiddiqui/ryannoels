@@ -159,6 +159,10 @@ const StatDisplay = ({ featureInView }: SlidingFeatureDisplayProps) => {
         return "/100.png";
       case "Pre-Construction Success":
         return "/50.png";
+      case "Market Growth":
+        return "/office.png";
+      case "Client Success":
+        return "/100.png";
       default:
         return null;
     }

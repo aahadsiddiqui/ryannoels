@@ -206,53 +206,7 @@ export default function BuyingPage() {
           </div>
         </motion.section>
 
-        {/* Featured Properties */}
-        <motion.section 
-          className="py-20 px-4"
-          variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-        >
-          <div className="max-w-6xl mx-auto">
-            <motion.h2 
-              className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-900"
-              variants={fadeInUp}
-            >
-              Featured Properties
-            </motion.h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map((item) => (
-                <motion.div
-                  key={item}
-                  className="bg-white rounded-xl shadow-md overflow-hidden group cursor-pointer"
-                  variants={fadeInUp}
-                  whileHover={{ y: -5 }}
-                >
-                  <div className="relative h-64">
-                    <Image
-                      src={`/property${item}.png`}
-                      alt={`Featured property ${item}`}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-2 text-gray-900">Luxury Home {item}</h3>
-                    <p className="text-gray-600 mb-4">
-                      Discover this stunning property with modern amenities and prime location.
-                    </p>
-                    <DotExpandButton 
-                      text="View Details" 
-                      href="/contact"
-                      className="bg-blue-600 text-white hover:bg-blue-700 w-full"
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.section>
+
 
         {/* Call to Action */}
         <section className="bg-[#4169E1] py-32">
